@@ -1,5 +1,5 @@
 (function(){
-var MIN=14,MAX=40,DEF=20,fs=DEF;
+var MIN=14,MAX=40,DEF=18,fs=DEF;
 try{var s=parseInt(localStorage.getItem("fs"),10);if(s>=MIN&&s<=MAX)fs=s;}catch(e){}
 function set(v){fs=Math.max(MIN,Math.min(MAX,v));document.documentElement.style.setProperty("--fs",fs+"px");try{localStorage.setItem("fs",fs);}catch(e){}}
 set(fs);
