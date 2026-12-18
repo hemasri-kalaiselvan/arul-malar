@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>அருள் மலர்</title>
+<style>
+:root{--fs:20px;--bg:#fbf5e6;--fg:#3b1a1a;--card:#fffdf7;--accent:#b8860b;--line:#e6d3a3;--kumkum:#7a1020}
+[data-theme="blue"]{--bg:#0f1b3d;--fg:#f3e6bf;--card:#16264f;--accent:#e6b94d;--line:#2d4177;--kumkum:#f2cf72}
+[data-theme="saffron"]{--bg:#ffffff;--fg:#2a2a2a;--card:#fffaf2;--accent:#ff8c1a;--line:#ffd9a8;--kumkum:#e65c00}
+[data-theme="green"]{--bg:#f6f1de;--fg:#1f3326;--card:#fffdf3;--accent:#2f7d4a;--line:#cfdcb8;--kumkum:#1b5e35}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:var(--fs)/1.7 "Noto Sans Tamil","Noto Serif Devanagari",Georgia,serif}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 14px;z-index:5}
+h1{margin:0 0 8px;font-size:1.2rem;color:var(--kumkum)}
+.sub{font-size:.8em;color:var(--accent);margin-left:6px}
+header{border-bottom:3px double var(--accent)}
+.card{border-left:4px solid var(--kumkum)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:inherit;font-size:16px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.fs{margin-left:auto;display:flex;gap:6px;align-items:center}
+main{max-width:760px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0}
+.n{color:var(--accent);font-size:.7em}
+.note{font-size:.75em;opacity:.75}
+.ta{white-space:pre-line}
+.btnrow{margin:8px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>ॐ அருள் மலர்</h1>
+  <div class="row">
+    <div id="tabs" class="row"></div>
+    <div class="row" id="themes"></div>
+    <div class="fs">
+      <button id="dec" aria-label="Smaller text">A−</button>
+      <button id="rst" aria-label="Reset text size">A</button>
+      <button id="inc" aria-label="Larger text">A+</button>
+    </div>
+  </div>
+</header>
+<main id="out"></main>
+
+<script>
+/* ---------- DATA: add more verses by appending to these arrays ---------- */
+const TEXTS = [
+{
+ id:"vishnu", title:"Vishnu Sahasranama",
+ note:"Opening verses (IAST). Append remaining verses to the array to complete the text.",
+ verses:[
+  "śuklāmbaradharaṃ viṣṇuṃ śaśivarṇaṃ caturbhujam\nprasannavadanaṃ dhyāyet sarvavighnopaśāntaye",
+  "viśvaṃ viṣṇur vaṣaṭkāro bhūtabhavyabhavatprabhuḥ\nbhūtakṛd bhūtabhṛd bhāvo bhūtātmā bhūtabhāvanaḥ"
+ ]
+},
+{
+ id:"lalita", title:"Lalitha Sahasranama",
+ note:"Opening verse (IAST). Append remaining verses to the array to complete the text.",
+ verses:[
+  "śrīmātā śrīmahārājñī śrīmatsiṃhāsaneśvarī\ncidagnikuṇḍasambhūtā devakāryasamudyatā"
+ ]
+},
+{
+ id:"thondar", title:"திருத்தொண்டத்தொகை",
+ note:"Sundarar Thevaram, 7.039 (Tamil). Verses 9 and 11 are still to be added; see the shaivam.org page for the full text.",
+ verses:[
+  "தில்லைவாழ் அந்தணர்தம் அடியார்க்கும் அடியேன்\nதிருநீல கண்டத்துக் குயவனார்க் கடியேன்\nஇல்லையே என்னாத இயற்பகைக்கும் அடியேன்\nஇளையான்றன் குடிமாறன் அடியார்க்கும் அடியேன்\nவெல்லுமா மிகவல்ல மெய்ப்பொருளுக் கடியேன்\nவிரிபொழில்சூழ் குன்றையார் விறன்மிண்டர்க் கடியேன்\nஅல்லிமென் முல்லையந்தார் அமர்நீதிக் கடியேன்\nஆரூரன் ஆரூரில் அம்மானுக் காளே.",
+  "இலைமலிந்த வேல்நம்பி எறிபத்தர்க் கடியேன்\nஏனாதி நாதன்றன் அடியார்க்கும் அடியேன்\nகலைமலிந்த சீர்நம்பி கண்ணப்பர்க் கடியேன்\nகடவூரிற் கலயன்றன் அடியார்க்கும் அடியேன்\nமலைமலிந்த தோள்வள்ளல் மானக்கஞ் சாறன்\nஎஞ்சாத வாட்டாயன் அடியார்க்கும் அடியேன்\nஅலைமலிந்த புனல்மங்கை ஆனாயர்க் கடியேன்\nஆரூரன் ஆரூரில் அம்மானுக் காளே.",
+  "மும்மையால் உலகாண்ட மூர்த்திக்கும் அடியேன்\nமுருகனுக்கும் உருத்திர பசுபதிக்கும் அடியேன்\nசெம்மையே திருநாளைப் போவார்க்கும் அடியேன்\nதிருக்குறிப்புத் தொண்டர்தம் அடியார்க்கும் அடியேன்\nமெய்ம்மையே திருமேனி வழிபடா நிற்க\nவெகுண்டெழுந்த தாதைதாள் மழுவினால் எறிந்த\nஅம்மையான் அடிச்சண்டிப் பெருமானுக் கடியேன்\nஆரூரான் ஆரூரில் அம்மானுக் காளே.",
+  "திருநின்ற செம்மையே செம்மையாக் கொண்ட\nதிருநாவுக் கரையன்றன் அடியார்க்கும் அடியேன்\nபெருநம்பி குலச்சிறைதன் அடியார்க்கும் அடியேன்\nபெருமிழலைக் குறும்பர்க்கும் பேயார்க்கும் அடியேன்\nஒருநம்பி அப்பூதி அடியார்க்கும் அடியேன்\nஒலிபுனல்சூழ் சாத்தமங்கை நீலநக்கர்க் கடியேன்\nஅருநம்பி நமிநந்தி அடியார்க்கும் அடியேன்\nஆரூரன் ஆரூரில் அம்மானுக் காளே.",
+  "வம்பறா வரிவண்டு மணம்நாற மலரும்\nமதுமலர்நற் கொன்றையான் அடியலாற் பேணா\nஎம்பிரான் சம்பந்தன் அடியார்க்கும் அடியேன்\nஏயர்கோன் கலிக்காமன் அடியார்க்கும் அடியேன்\nநம்பிரான் திருமூலன் அடியார்க்கும் அடியேன்\nநாட்டமிகு தண்டிக்கும் மூர்க்கர்க்கும் அடியேன்\nஅம்பரான் சோமாசி மாறனுக்கும் அடியேன்\nஆரூரன் ஆரூரில் அம்மானுக் காளே.",
+  "வார்கொண்ட வனமுலையாள் உமைபங்கன் கழலே\nமறவாது கல்லெறிந்த சாக்கியர்க்கும் அடியேன்\nசீர்கொண்ட புகழ்வள்ளல் சிறப்புலிக்கும் அடியேன்\nசெங்காட்டங் குடிமேய சிறுத்தொண்டர்க் கடியேன்\nகார்கொண்ட கொடைக்கழறிற் றறிவார்க்கும் அடியேன்\nகடற்காழிக் கணநாதன் அடியார்க்கும் அடியேன்\nஆர்கொண்ட வேற்கூற்றன் களந்தைக்கோன் அடியேன்\nஆரூரன் ஆரூரில் அம்மானுக் காளே.",
+  "பொய்யடிமை யில்லாத புலவர்க்கும் அடியேன்\nபொழிற்கருவூர்த் துஞ்சிய புகழ்ச்சோழர்க் கடியேன்\nமெய்யடியான் நரசிங்க முனையரையர்க் கடியேன்\nவிரிதிரைசூழ் கடல்நாகை அதிபத்தர்க் கடியேன்\nகைதடிந்த வரிசிலையான் கலிக்கம்பன் கலியன்\nகழற்சத்தி வரிஞ்சையர்கோன் அடியார்க்கும் அடியேன்\nஐயடிகள் காடவர்கோன் அடியார்க்கும் அடியேன்\nஆரூரன் ஆரூரில் அம்மானுக் காளே.",
+  "கறைக்கண்டன் கழலடியே காப்புக்கொண் டிருந்த\nகணம்புல்ல நம்பிக்குங் காரிக்கும் அடியேன்\nநிறைக்கொண்ட சிந்தையான் நெல்வேலி வென்ற\nநின்றசீர் நெடுமாறன் அடியார்க்கும் அடியேன்\nதுறைக்கொண்ட செம்பவளம் இருளகற்றுஞ் சோதித்\nதொன்மயிலை வாயிலான் அடியார்க்கும் அடியேன்\nஅறைக்கொண்ட வேல்நம்பி முனையடுவார்க் கடியேன்\nஆரூரன் ஆரூரில் அம்மானுக் காளே.",
+  null,
+  "பத்தராய்ப் பணிவார்கள் எல்லார்க்கும் அடியேன்\nபரமனையே பாடுவார் அடியார்க்கும் அடியேன்\nசித்தத்தைச் சிவன்பாலே வைத்தார்க்கும் அடியேன்\nதிருவாரூர்ப் பிறந்தார்கள் எல்லார்க்கும் அடியேன்\nமுப்போதுந் திருமேனி தீண்டுவார்க் கடியேன்\nமுழுநீறு பூசிய முனிவர்க்கும் அடியேன்\nஅப்பாலும் அடிச்சார்ந்த அடியார்க்கும் அடியேன்\nஆரூரன் ஆரூரில் அம்மானுக் காளே.",
+  null
+ ],
+ link:"https://shaivam.org/thirumurai/seventh-thirumurai/40/sundarar-thevaram-thiruththondaththogai-thillaivaal-anthanartham/"
+}
+];
+
+/* ---------- Font size (saved per browser) ---------- */
+const MIN=14, MAX=40, DEF=20;
+let fs=DEF;
+try{const s=parseInt(localStorage.getItem("fs"),10); if(s>=MIN&&s<=MAX) fs=s;}catch(e){}
+function setFs(v){
+  fs=Math.max(MIN,Math.min(MAX,v));
+  document.documentElement.style.setProperty("--fs",fs+"px");
+  try{localStorage.setItem("fs",fs);}catch(e){}
+}
+setFs(fs);
+dec.onclick=()=>setFs(fs-2); inc.onclick=()=>setFs(fs+2); rst.onclick=()=>setFs(DEF);
+
+/* ---------- Colour themes (always fixed, not tied to phone dark mode) ---------- */
+const THEMES=[["ivory","Ivory & Maroon"],["blue","Deep Blue & Gold"],["saffron","White & Saffron"],["green","Green & Cream"]];
+let th="ivory";
+try{const t=localStorage.getItem("theme"); if(THEMES.some(x=>x[0]===t)) th=t;}catch(e){}
+function setTheme(v){
+  th=v; document.documentElement.dataset.theme=v==="ivory"?"":v;
+  try{localStorage.setItem("theme",v);}catch(e){}
+  themes.querySelectorAll("button").forEach(b=>b.className=b.dataset.t===v?"on":"");
+}
+THEMES.forEach(([id,name])=>{const b=document.createElement("button");b.textContent=name;b.dataset.t=id;b.onclick=()=>setTheme(id);themes.appendChild(b);});
+setTheme(th);
+
+/* ---------- Tabs & render ---------- */
+let cur=TEXTS[0].id;
+try{const c=localStorage.getItem("tab"); if(TEXTS.some(t=>t.id===c)) cur=c;}catch(e){}
+function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
+function render(){
+  tabs.innerHTML="";
+  TEXTS.forEach(t=>{
+    const b=document.createElement("button");
+    b.textContent=t.title; b.className=t.id===cur?"on":"";
+    b.onclick=()=>{cur=t.id;try{localStorage.setItem("tab",cur);}catch(e){} render();};
+    tabs.appendChild(b);
+  });
+  const t=TEXTS.find(x=>x.id===cur);
+  let h='<p class="note">'+esc(t.note)+'</p>';
+  t.verses.forEach((v,i)=>{
+    h+='<div class="card"><div class="n">'+(i+1)+'</div>'+
+       (v?'<div class="ta">'+esc(v)+'</div>':'<div class="note">To be added.</div>')+'</div>';
+  });
+  if(t.link) h+='<p class="note"><a href="'+t.link+'" target="_blank" rel="noopener">Full text on shaivam.org</a></p>';
+  out.innerHTML=h; window.scrollTo(0,0);
+}
+render();
+</script>
+</body>
+</html>
