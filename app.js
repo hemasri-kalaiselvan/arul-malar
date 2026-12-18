@@ -12,7 +12,13 @@ document.getElementById("rst").onclick=function(){set(DEF)};
 var P=window.PAGE;if(!P)return;
 function esc(t){return t.replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]});}
 var h=P.note?'<p class="note">'+esc(P.note)+'</p>':'';
-P.verses.forEach(function(v,i){h+='<div class="card"><div class="n">'+(i+(P.start===undefined?1:P.start))+'</div>'+(v?'<div class="ta">'+esc(v)+'</div>':'<div class="note">விரைவில் சேர்க்கப்படும்.</div>')+'</div>';});
+P.verses.forEach(function(v,i){
+if(v&&typeof v==="object"){
+if(v.h){h+='<h2 class="sec">'+esc(v.h)+'</h2>';return;}
+var lab=v.n?'<div class="n">'+esc(v.n)+'</div>':'';
+if(v.t===null){h+='<div class="card">'+lab+'<div class="note">இந்த PDF-ல் இந்தப் பாடல் இல்லை; விரைவில் சேர்க்கப்படும்.</div></div>';return;}
+h+='<div class="card">'+lab+'<div class="ta">'+esc(v.t)+'</div>'+(v.p?'<div class="note">இந்தப் பாடலின் ஒரு பகுதி மட்டுமே PDF-ல் உள்ளது.</div>':'')+'</div>';return;}
+h+='<div class="card"><div class="n">'+(i+(P.start===undefined?1:P.start))+'</div>'+(v?'<div class="ta">'+esc(v)+'</div>':'<div class="note">விரைவில் சேர்க்கப்படும்.</div>')+'</div>';});
 if(P.link)h+='<p class="note"><a href="'+P.link+'" target="_blank" rel="noopener">shaivam.org</a></p>';
 document.getElementById("out").innerHTML=h;
 })();

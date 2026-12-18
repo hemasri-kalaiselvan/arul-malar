@@ -17,3 +17,5 @@ a.card b{color:var(--kumkum)}
 html,body{overflow-x:hidden;max-width:100%}
 main{overflow-wrap:anywhere}
 .tag{text-align:center;color:var(--accent);font-size:.8em;margin:18px 0 6px}
+
+.sec{color:var(--kumkum);font-size:1em;margin:22px 0 4px;border-bottom:1px solid var(--line);padding-bottom:2px}
