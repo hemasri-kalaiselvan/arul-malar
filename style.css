@@ -13,5 +13,7 @@ a.card{display:block;color:var(--fg);text-decoration:none}
 a.card b{color:var(--kumkum)}
 .n{color:var(--accent);font-size:.7em}
 .note{font-size:.75em;opacity:.8}
-.ta{white-space:pre-line}
+.ta{white-space:pre-line;overflow-wrap:anywhere;word-break:normal}
+html,body{overflow-x:hidden;max-width:100%}
+main{overflow-wrap:anywhere}
 .tag{text-align:center;color:var(--accent);font-size:.8em;margin:18px 0 6px}
