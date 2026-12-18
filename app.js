@@ -8,7 +8,7 @@ document.getElementById("inc").onclick=function(){set(fs+2)};
 document.getElementById("rst").onclick=function(){set(DEF)};
 var P=window.PAGE;if(!P)return;
 function esc(t){return t.replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]});}
-var h='<p class="note">'+esc(P.note)+'</p>';
+var h=P.note?'<p class="note">'+esc(P.note)+'</p>':'';
 P.verses.forEach(function(v,i){h+='<div class="card"><div class="n">'+(i+1)+'</div>'+(v?'<div class="ta">'+esc(v)+'</div>':'<div class="note">விரைவில் சேர்க்கப்படும்.</div>')+'</div>';});
 if(P.link)h+='<p class="note"><a href="'+P.link+'" target="_blank" rel="noopener">shaivam.org</a></p>';
 document.getElementById("out").innerHTML=h;
