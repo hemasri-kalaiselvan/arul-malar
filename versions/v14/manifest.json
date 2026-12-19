@@ -1,0 +1,31 @@
+{
+ "name": "அருள் மலர்",
+ "short_name": "அருள் மலர்",
+ "description": "Vishnu Sahasranama, Lalitha Sahasranama, Thiruthondathogai, Gayatri mantras",
+ "lang": "ta",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#fbf5e6",
+ "theme_color": "#7a1020",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

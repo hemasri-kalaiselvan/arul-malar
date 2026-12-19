@@ -1,7 +1,7 @@
 // Arul Malar service worker: caches everything for offline use.
 // Bump CACHE whenever you update any page, so devices download the new version.
-var CACHE = "arul-malar-v10";
-var FILES = ["./","index.html","vishnu.html","lalitha.html","gayatri.html","thondathogai.html","abirami.html","app.js","style.css","manifest.json","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png"];
+var CACHE = "arul-malar-v20";
+var FILES = ["./","index.html","vishnu.html","lalitha.html","gayatri.html","thondathogai.html","thiruppavai.html","vinayagar-agaval.html","kandha-sashti-kavasam.html","thiruvempavai.html","kanakadhara.html","mahalakshmi-ashtakam.html","abirami.html","app.js","style.css","manifest.json","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png"];
 
 self.addEventListener("install", function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(FILES);}).then(function(){return self.skipWaiting();}));
@@ -13,7 +13,7 @@ self.addEventListener("activate", function(e){
   }).then(function(){return self.clients.claim();}));
 });
 
-// Cache first (ignoring ?v=27 style query strings), network as fallback.
+// Cache first (ignoring ?v=28 style query strings), network as fallback.
 self.addEventListener("fetch", function(e){
   if(e.request.method!=="GET") return;
   e.respondWith(
