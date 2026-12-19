@@ -19,3 +19,10 @@ main{overflow-wrap:anywhere}
 .tag{text-align:center;color:var(--accent);font-size:.8em;margin:18px 0 6px}
 
 .sec{color:var(--kumkum);font-size:1em;margin:22px 0 4px;border-bottom:1px solid var(--line);padding-bottom:2px}
+
+.fs.col{flex-direction:column;align-items:flex-end}
+.fsr{display:flex;gap:4px}
+#mbtn{font-size:20px;line-height:1;padding:4px 14px}
+#mpanel{position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:3px double var(--accent);max-height:60vh;overflow-y:auto;box-shadow:0 6px 12px rgba(0,0,0,.15)}
+#mpanel[hidden]{display:none}
+#mpanel a{display:block;padding:8px 14px;color:var(--fg);text-decoration:none;border-top:1px solid var(--line);font-size:.9em;line-height:1.5}

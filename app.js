@@ -17,8 +17,20 @@ if(v&&typeof v==="object"){
 if(v.h){h+='<h2 class="sec">'+esc(v.h)+'</h2>';return;}
 var lab=v.n?'<div class="n">'+esc(v.n)+'</div>':'';
 if(v.t===null){h+='<div class="card">'+lab+'<div class="note">இந்த PDF-ல் இந்தப் பாடல் இல்லை; விரைவில் சேர்க்கப்படும்.</div></div>';return;}
-h+='<div class="card">'+lab+'<div class="ta">'+esc(v.t)+'</div>'+(v.p?'<div class="note">இந்தப் பாடலின் ஒரு பகுதி மட்டுமே PDF-ல் உள்ளது.</div>':'')+'</div>';return;}
+h+='<div class="card" id="v'+i+'">'+lab+'<div class="ta">'+esc(v.t)+'</div>'+(v.p?'<div class="note">இந்தப் பாடலின் ஒரு பகுதி மட்டுமே PDF-ல் உள்ளது.</div>':'')+'</div>';return;}
 h+='<div class="card"><div class="n">'+(i+(P.start===undefined?1:P.start))+'</div>'+(v?'<div class="ta">'+esc(v)+'</div>':'<div class="note">விரைவில் சேர்க்கப்படும்.</div>')+'</div>';});
-if(P.link)h+='<p class="note"><a href="'+P.link+'" target="_blank" rel="noopener">shaivam.org</a></p>';
 document.getElementById("out").innerHTML=h;
+if(P.menu){
+var items=[];P.verses.forEach(function(v,i){if(v&&typeof v==="object"&&v.n)items.push([i,v.n]);});
+var fb=document.querySelector(".fs");fb.classList.add("col");
+var r=document.createElement("div");r.className="fsr";while(fb.firstChild)r.appendChild(fb.firstChild);fb.appendChild(r);
+var mb=document.createElement("button");mb.id="mbtn";mb.setAttribute("aria-label","Menu");mb.setAttribute("aria-expanded","false");mb.innerHTML="&#9776;";fb.appendChild(mb);
+var pn=document.createElement("nav");pn.id="mpanel";pn.hidden=true;
+pn.innerHTML=items.map(function(x){return '<a href="#v'+x[0]+'" data-i="'+x[0]+'">'+esc(x[1])+'</a>';}).join("");
+H.appendChild(pn);
+function close(){pn.hidden=true;mb.setAttribute("aria-expanded","false");}
+mb.onclick=function(e){e.stopPropagation();var o=pn.hidden;pn.hidden=!o;mb.setAttribute("aria-expanded",o?"true":"false");};
+pn.onclick=function(e){var t=e.target.closest("a");if(!t)return;e.preventDefault();var el=document.getElementById("v"+t.getAttribute("data-i"));close();if(el){el.style.scrollMarginTop=(H.offsetHeight+8)+"px";el.scrollIntoView({block:"start"});}};
+document.addEventListener("click",function(e){if(!H.contains(e.target))close();});
+}
 })();
