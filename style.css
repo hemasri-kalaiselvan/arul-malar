@@ -7,6 +7,8 @@ h1{margin:0;font-size:1.05rem;color:var(--kumkum);flex:1;min-width:0;white-space
 button,a.btn{font:inherit;font-size:15px;padding:4px 9px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;text-decoration:none}
 .fs{display:flex;gap:4px;flex-shrink:0;margin-left:auto}
 header.wrap h1{order:3;flex:1 1 100%;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.4}
+header.wrap #mbtn{order:4;align-self:flex-start}
+header.wrap.hasmenu h1{flex:1 1 calc(100% - 64px)}
 main{max-width:760px;margin:0 auto;padding:14px}
 .card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--kumkum);border-radius:6px;padding:12px 16px;margin:12px 0}
 a.card{display:block;color:var(--fg);text-decoration:none}

@@ -22,9 +22,7 @@ h+='<div class="card"><div class="n">'+(i+(P.start===undefined?1:P.start))+'</di
 document.getElementById("out").innerHTML=h;
 if(P.menu){
 var items=[];P.verses.forEach(function(v,i){if(v&&typeof v==="object"&&v.n)items.push([i,v.n]);});
-var fb=document.querySelector(".fs");fb.classList.add("col");
-var r=document.createElement("div");r.className="fsr";while(fb.firstChild)r.appendChild(fb.firstChild);fb.appendChild(r);
-var mb=document.createElement("button");mb.id="mbtn";mb.setAttribute("aria-label","Menu");mb.setAttribute("aria-expanded","false");mb.innerHTML="&#9776;";fb.appendChild(mb);
+var mb=document.createElement("button");mb.id="mbtn";mb.setAttribute("aria-label","Menu");mb.setAttribute("aria-expanded","false");mb.innerHTML="&#9776;";H.appendChild(mb);H.classList.add("hasmenu");fit();
 var pn=document.createElement("nav");pn.id="mpanel";pn.hidden=true;
 pn.innerHTML=items.map(function(x){return '<a href="#v'+x[0]+'" data-i="'+x[0]+'">'+esc(x[1])+'</a>';}).join("");
 H.appendChild(pn);
